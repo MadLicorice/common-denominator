@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Two secret identities. One shared clue. A guessing game for two.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://thumb.wikimedia.org https://upload.wikimedia.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Common Denominator · Secret card</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="card.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><img src="mark.svg" alt="">Common<br>Denominator</div>
+<button id="help"><span>?</span> How to play</button>
+</header>
+<main>
+<article id="ticket" hidden>
+<div id="back">
+<img src="deal.svg" class="art" alt="" width="540" height="257">
+<section>
+<div class="tag" id="label"></div>
+<h1 id="title"></h1>
+<p id="note"></p>
+<button class="primary" id="show"><svg viewBox="0 0 24 24"><path d="M1.5 12q10.5-16 21 0-10.5 16-21 0Z"/><circle cx="12" cy="12" r="3.4"/></svg><span id="action"></span></button>
+</section>
+</div>
+<div id="front" hidden>
+<div class="strip"><strong id="recipient"></strong><button id="hide"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 5q8-2 13 7l-3 4M6 6l-4 6q6 10 15 6"/></svg>Hide card</button></div>
+<section>
+<div class="portrait" id="portrait" hidden><img alt="" id="photo"></div>
+<div class="tag" id="whose"></div>
+<h2 id="answer"></h2>
+<p id="role"></p>
+<details id="sheet"><summary>Answer guide</summary>
+<ul id="facts"></ul>
+<div id="why"></div>
+<details id="extra"><summary>Show story spoilers</summary><p id="plot"></p></details>
+<a id="credit" hidden target="_blank" rel="noopener noreferrer">Photo credit &amp; license ↗</a>
+</details>
+</section></div>
+<div id="cluebox"><div class="tag">Shared clue</div><p id="clue"></p></div>
+</article>
+<p id="foot"></p>
+</main>
+<dialog id="guide">
+<form method="dialog"><button aria-label="Close" class="close">×</button></form>
+<h2>How to play</h2>
+<ol>
+<li>Each player opens their own link. Keep the screen to yourself. The card shows the identity your opponent has to guess.</li>
+<li>Read the shared clue together. It applies to both of you.</li>
+<li>Take turns asking one question about yourself, then making one guess. Use the answer guide if you need help.</li>
+<li>After the first correct guess, the other player gets one last question <b>and</b> one guess. Get it right for a tie.</li>
+</ol>
+<form method="dialog"><button class="primary">Got it</button></form>
+</dialog>
+</body>
+</html>
