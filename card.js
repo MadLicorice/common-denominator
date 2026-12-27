@@ -43,7 +43,7 @@ function loadCard() {
   say('title',n?'For your eyes only':'Common Denominator');
   say('note',n?'Only '+me+' should open this card. Keep your screen hidden from '+them+'.':'Two secret identities. One shared clue. Can you guess who you are first?');
   say('action',n?'Reveal character':'Try a sample card');
-  say('foot',n?'The card hides when you leave this tab.':'Playing a round? Open the personal link you received.');
+  say('foot',n?'Use Hide card before handing over your phone.':'Playing a round? Open the personal link you received.');
   say('clue',clue);
 }
 function reveal(){
@@ -79,6 +79,7 @@ $('show').onclick=reveal;
 $('hide').onclick=()=>{hide();$('show').focus({preventScroll:true});};
 addEventListener('hashchange',hide);
 addEventListener('pagehide',cover);
+addEventListener('blur',()=>{if(!$('front').hidden)hide();});
 addEventListener('pageshow',hide);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guide').open)hide();});
